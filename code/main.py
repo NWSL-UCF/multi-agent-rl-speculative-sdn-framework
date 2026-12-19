@@ -170,7 +170,7 @@ def parse_arguments():
     # Data Parameters
     parser.add_argument('--seed', type=int, default=101, help='Random seed')
     parser.add_argument('--ordering', type=str, default='source', 
-                       choices=['trace', 'source', 'destination'],
+                       choices=['trace', 'source', 'destination', 'trace_source', 'trace_destination'],
                        help='SDN sorting mode')
     parser.add_argument('--trace', type=int, default=1, choices=[1, 2, 3], help='Trace type')
     parser.add_argument('--LTI', type=float, default=0.1, help='Learning Time Interval')

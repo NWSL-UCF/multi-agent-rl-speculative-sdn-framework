@@ -23,9 +23,16 @@ class DataLoader:
         value = dataset.copy()
         value.drop(remove, axis=1, inplace=True)
         
+        # First-arrival time of every flow over the full trace (used only to decide
+        # which flows were already observed before the replay window starts).
+        first_seen = dataset.groupby(['Source', 'Destination'], sort=False)['Time'].min()
+
         # Create main dataset
         dataset.drop(rem, axis=1, inplace=True)
         table = dataset.drop_duplicates()
+        table = table.assign(
+            first_seen_time=[first_seen[(s, d)] for s, d in zip(table['Source'], table['Destination'])]
+        )
         
         # Create controller table with clear column structure
         controller_table = self._create_controller_table(table)
@@ -74,6 +81,26 @@ class DataLoader:
             controller_table = controller_table.sort_values(by='Source', ascending=True)
         elif self.args.ordering == "destination":
             controller_table = controller_table.sort_values(by='Destination', ascending=True)
+        elif self.args.ordering in ("trace_source", "trace_destination"):
+            # Causal trace ordering: flows observed before the replay window keep their
+            # first-arrival (trace) order; flows not yet observed carry no timing
+            # information and are appended sorted by address only.
+            trace_start = float(getattr(self.args, "trace_start_time", 0.0))
+            seen_mask = controller_table['first_seen_time'].astype(float) < trace_start
+            seen = controller_table.loc[seen_mask]
+            unseen = controller_table.loc[~seen_mask]
+            if self.args.ordering == "trace_source":
+                unseen = unseen.sort_values(by=['Source', 'Destination'], ascending=True, kind='mergesort')
+            else:
+                unseen = unseen.sort_values(by=['Destination', 'Source'], ascending=True, kind='mergesort')
+            if self.logger:
+                self.logger.info(
+                    f"Causal ordering '{self.args.ordering}': {len(seen)} flows seen before "
+                    f"{trace_start:.1f}s (trace order), {len(unseen)} unseen flows (address order)"
+                )
+            controller_table = pd.concat([seen, unseen])
+
+        controller_table = controller_table.drop(columns=['first_seen_time'])
         
         # Add performance tracking columns
         controller_table['accumulated_reward'] = 0.0
