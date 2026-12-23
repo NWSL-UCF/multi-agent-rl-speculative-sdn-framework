@@ -1,0 +1,6 @@
+trace,learning_steps,speculative_installs_issued,new_entries,removed_entries,packet_in_reactive,packet_in_spec_reactive,issued_per_step,new_per_step,removed_per_step
+trace_1,586.0,25181.0,2694.0,2808.0,346.0,254.0,43.0,4.6,4.8
+trace_2,635.0,26461.0,3548.0,3680.0,503.0,364.0,41.7,5.6,5.8
+trace_3,653.0,27591.0,3378.0,3532.0,735.0,610.0,42.3,5.2,5.4
+all,1874.0,79233.0,9620.0,10020.0,1584.0,1228.0,42.3,5.1,5.3
+average,624.7,26411.0,3206.7,3340.0,528.0,409.3,42.3,5.1,5.3

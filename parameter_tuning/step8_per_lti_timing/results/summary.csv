@@ -1,0 +1,13 @@
+method,component,ltis,median_ms,p95_ms,p99_ms,max_ms,total_s,exceed_100ms
+bandit,learner (action selection + update),588,0.5,0.6,0.6,0.6,0.3,0
+bandit,speculative installation,588,16.5,17.5,17.9,40.4,9.7,0
+bandit,reward computation,588,118.1,201.7,332.0,461.3,75.5,588
+bandit,complete per-LTI step,588,136.0,218.7,349.9,478.4,85.9,588
+ppo,learner (action selection + update),588,0.3,0.4,14.8,41.8,0.4,0
+ppo,speculative installation,588,16.4,17.5,18.0,20.1,9.6,0
+ppo,reward computation,588,134.0,144.6,147.0,149.6,79.3,588
+ppo,complete per-LTI step,588,151.7,163.0,166.2,189.6,89.7,588
+dqn,learner (action selection + update),588,48.9,50.0,52.5,65.6,24.2,0
+dqn,speculative installation,588,15.8,17.0,17.3,19.8,9.3,0
+dqn,reward computation,588,128.4,137.5,142.8,156.3,76.0,588
+dqn,complete per-LTI step,588,193.0,203.4,208.4,216.7,109.9,588
