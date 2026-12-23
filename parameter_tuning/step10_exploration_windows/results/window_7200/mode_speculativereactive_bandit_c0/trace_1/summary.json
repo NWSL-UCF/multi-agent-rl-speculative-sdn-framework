@@ -1,0 +1,18 @@
+{
+  "total_packets": 1589,
+  "total_hits": 1083,
+  "total_misses": 506,
+  "total_speculative_flows": 25733,
+  "total_reactive_flows": 505,
+  "overall_hit_rate": 68.15607300188799,
+  "average_hitrate_per_lti": 67.70317381260287,
+  "overall_miss_rate": 31.84392699811202,
+  "overall_speculation_efficiency": 0.5749658164416501,
+  "average_speculation_efficiency_per_lti": 0.14030882102175088,
+  "simulation_duration_seconds": 7399.98546,
+  "total_run_time": "02:03:19",
+  "wall_clock_time_seconds": 199.56670117378235,
+  "wall_clock_time": "00:03:19",
+  "total_lti_intervals": 612,
+  "timestamp": "2026-12-18T20:44:27.925107"
+}

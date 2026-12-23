@@ -1,0 +1,34 @@
+[
+  {
+    "mode": "mode_heuristicspeculativereactive",
+    "aggregation_dir": "mode_heuristicspeculativereactive",
+    "leaf_count": 3,
+    "expected_leaf_count": 3,
+    "has_aggregated_lti": true,
+    "has_aggregated_summary": true
+  },
+  {
+    "mode": "mode_reactive",
+    "aggregation_dir": "mode_reactive",
+    "leaf_count": 3,
+    "expected_leaf_count": 3,
+    "has_aggregated_lti": true,
+    "has_aggregated_summary": true
+  },
+  {
+    "mode": "mode_speculativereactive_bandit",
+    "aggregation_dir": "mode_speculativereactive_bandit",
+    "leaf_count": 3,
+    "expected_leaf_count": 3,
+    "has_aggregated_lti": true,
+    "has_aggregated_summary": true
+  },
+  {
+    "mode": "mode_speculativereactive_bandit_c0",
+    "aggregation_dir": "mode_speculativereactive_bandit_c0",
+    "leaf_count": 3,
+    "expected_leaf_count": 3,
+    "has_aggregated_lti": true,
+    "has_aggregated_summary": true
+  }
+]
